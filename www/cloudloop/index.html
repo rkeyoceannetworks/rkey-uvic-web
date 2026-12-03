@@ -17,7 +17,7 @@
         tr:hover { background-color: #f1f3f4; }
         .status-badge { background: #e6f4ea; color: #137333; padding: 5px 10px; border-radius: 20px; font-size: 0.85em; font-weight: bold; }
         .binary-badge { background: #fce8e6; color: #c5221f; padding: 5px 10px; border-radius: 20px; font-size: 0.85em; font-weight: bold; display: inline-block; }
-        
+
         /* Badges for Decoded Data */
         .decode-badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.75em; font-weight: bold; margin-bottom: 8px; }
         .badge-hex { background: #fce8e6; color: #c5221f; }
@@ -90,7 +90,7 @@
         if (isBase64) {
             try {
                 const binString = atob(msg);
-                
+
                 // 2a. Check for GZIP Magic Bytes (1F 8B)
                 if (binString.length > 2 && binString.charCodeAt(0) === 0x1f && binString.charCodeAt(1) === 0x8b) {
                     if (typeof DecompressionStream === 'undefined') {
@@ -107,7 +107,7 @@
                         writer.close();
                         const response = new Response(ds.readable);
                         const decompText = await response.text();
-                        
+
                         if (isPrintable(decompText)) {
                             return `<span class="decode-badge badge-gzip">📦 Gzip Unzipped</span><br>` + escapeHtml(decompText);
                         } else {
@@ -117,14 +117,14 @@
                         return `<span class="binary-badge">🗜️ Binary File (Gzip corrupted)</span>`;
                     }
                 }
-                
+
                 // 2b. If not Gzip, is the Base64 readable text?
                 if (isPrintable(binString) && binString.trim() !== '') {
                     return `<span class="decode-badge badge-b64">Base64 Decoded Text</span><br>` + escapeHtml(binString);
                 }
-                
+
                 return `<span class="binary-badge">🗜️ Binary File (Base64: ${binString.length} bytes)</span>`;
-                
+
             } catch(e) {
                 // If it fails to decode, ignore and fall back to raw string
             }
@@ -136,13 +136,13 @@
 
     async function fetchData() {
         const tbody = document.getElementById('data-table-body');
-        
+
         try {
             //const response = await fetch('/data');
             const response = await fetch('data.php');
             const data = await response.json();
 
-            tbody.innerHTML = ''; 
+            tbody.innerHTML = '';
 
             if (data.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="4" style="text-align: center;">No transmissions received yet.</td></tr>';
@@ -152,17 +152,17 @@
             // We must use a for...of loop here to wait for the async decoding
             for (const row of data) {
                 let parsed = {};
-                try { parsed = JSON.parse(row.raw_payload); } 
+                try { parsed = JSON.parse(row.raw_payload); }
                 catch(e) { parsed = { error: "Parse Error", raw: row.raw_payload }; }
 
                 const time = new Date(row.received_at).toLocaleString();
                 const deviceId = parsed.device_id || (parsed.identity && parsed.identity.hardware && parsed.identity.hardware.imei) || "Unknown";
                 const status = parsed.status || "Transmitted";
                 const rawMessage = parsed.message || (parsed.payload && parsed.payload.message) || null;
-                
+
                 // Await the smart decoding process
                 const displayData = await processPayload(rawMessage);
-                
+
                 const fullJsonString = escapeHtml(JSON.stringify(parsed, null, 2));
 
                 const tr = document.createElement('tr');

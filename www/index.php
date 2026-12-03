@@ -7,18 +7,25 @@ $user = $_SERVER['REMOTE_USER'] ?? 'Guest';
 <meta charset="utf-8">
 <title>rkey — UVic Workspace</title>
 <style>
-body { font-family: system-ui, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1rem; color: #1f2328; line-height: 1.6; }
-.meta { color: #656d76; font-size: 0.9rem; margin-bottom: 2rem; }
+body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; line-height: 1.6; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; color: #656d76; padding-bottom: 0.75rem; margin-bottom: 1.5rem; border-bottom: 1px solid #d0d7de; }
+.top-bar a { color: #0969da; text-decoration: none; font-weight: 500; }
+.top-bar a:hover { text-decoration: underline; }
+h1 { margin-top: 0; }
 ul { list-style: none; padding: 0; }
 li { margin: 0.75rem 0; padding: 0.9rem 1rem; border: 1px solid #d0d7de; border-radius: 6px; }
-a { color: #0969da; font-weight: 600; text-decoration: none; }
-a:hover { text-decoration: underline; }
+li > a { color: #0969da; font-weight: 600; text-decoration: none; }
+li > a:hover { text-decoration: underline; }
 .desc { color: #656d76; font-size: 0.9rem; margin-top: 0.25rem; }
 </style>
 </head>
 <body>
+<div class="top-bar">
+<span>Signed in as <strong><?= htmlspecialchars($user) ?></strong></span>
+<a href="https://www.uvic.ca/cas/logout">Log out</a>
+</div>
+
 <h1>Workspace</h1>
-<div class="meta">Signed in as <strong><?= htmlspecialchars($user) ?></strong></div>
 
 <ul>
 <li>
