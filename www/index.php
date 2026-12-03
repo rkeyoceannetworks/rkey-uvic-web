@@ -1,4 +1,3 @@
-
 <?php
 $user = $_SERVER['REMOTE_USER'] ?? 'Guest';
 ?>
@@ -22,6 +21,10 @@ a:hover { text-decoration: underline; }
 <div class="meta">Signed in as <strong><?= htmlspecialchars($user) ?></strong></div>
 
 <ul>
+<li>
+<a href="cloudloop/">Satellite Fleet Dashboard</a>
+<div class="desc">Live telemetry and decoded payloads from Ground Control Cloudloop.</div>
+</li>
 <li>
 <a href="md.php">Documentation &amp; Notes</a>
 <div class="desc">Browse and read Markdown files stored in <code>data/docs/</code>.</div>
