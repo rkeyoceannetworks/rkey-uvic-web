@@ -27,7 +27,7 @@ if ! mountpoint -q "${MOUNT_DIR}"; then
   exit 1
 fi
 
-RSYNC_OPTS=(-av)
+RSYNC_OPTS=(-rlpt --no-owner --no-group --omit-dir-times)
 CP_OPTS=(-v)
 if [ "${DRY_RUN}" -eq 1 ]; then
   echo "Running dry run (no files or permissions will be modified on ${MOUNT_DIR})..."
