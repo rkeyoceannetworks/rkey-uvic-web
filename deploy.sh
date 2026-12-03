@@ -85,3 +85,21 @@ if [ "${DRY_RUN}" -eq 0 ]; then
 else
   echo "Dry run complete."
 fi
+
+# Warn if required live files are missing in ~/uvic-web/data/cloudloop/
+for req_file in "secrets.php" "cloudloop.sqlite"; do
+  if [ ! -f "${MOUNT_DIR}/data/cloudloop/${req_file}" ]; then
+    echo "Warning: ${MOUNT_DIR}/data/cloudloop/${req_file} is missing on the server." >&2
+  fi
+done
+
+# Warn if secrets.php permissions are more open than 600
+SECRETS_FILE="${MOUNT_DIR}/data/cloudloop/secrets.php"
+if [ -f "${SECRETS_FILE}" ]; then
+  MODE_OCTAL="$(stat -c '%a' "${SECRETS_FILE}")"
+  # Check last two octal digits (group and other permissions)
+  GO_BITS="${MODE_OCTAL: -2}"
+  if [ "${GO_BITS}" != "00" ]; then
+    echo "Warning: ${SECRETS_FILE} has permissions ${MODE_OCTAL} (more open than 600). Run: chmod 600 ${SECRETS_FILE}" >&2
+  fi
+fi
