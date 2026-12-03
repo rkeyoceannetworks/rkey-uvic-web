@@ -75,7 +75,7 @@ if [ "${DRY_RUN}" -eq 0 ]; then
   fi
 
   # PHP endpoints
-  chmod 700 \
+  chmod 744 \
     "${MOUNT_DIR}/www/index.php" \
     "${MOUNT_DIR}/www/cloudloop/data.php" \
     "${MOUNT_DIR}/www/cloudloop-api/webhook.php" \
