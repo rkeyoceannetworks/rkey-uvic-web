@@ -56,15 +56,31 @@ rsync "${RSYNC_OPTS[@]}" \
 cp "${CP_OPTS[@]}" "${REPO_DIR}/data/cloudloop/db.php" "${MOUNT_DIR}/data/cloudloop/db.php"
 
 if [ "${DRY_RUN}" -eq 0 ]; then
-  # Apply expected permissions
+  # Ensure public directories are traversable by the web server
+  chmod 755 \
+    "${MOUNT_DIR}/www" \
+    "${MOUNT_DIR}/www/cloudloop" \
+    "${MOUNT_DIR}/www/cloudloop-api"
+
+  # Private DB helper and docs
   chmod 600 "${MOUNT_DIR}/data/cloudloop/db.php"
   chmod -R u=rwX,go=rX "${MOUNT_DIR}/data/docs"
-  chmod 644 "${MOUNT_DIR}/www/cloudloop/index.html" "${MOUNT_DIR}/www/cloudloop-api/.htaccess"
+
+  # Static files readable by web server
+  chmod 644 \
+    "${MOUNT_DIR}/www/cloudloop/index.html" \
+    "${MOUNT_DIR}/www/cloudloop-api/.htaccess"
+  if [ -f "${MOUNT_DIR}/www/.htaccess" ]; then
+    chmod 644 "${MOUNT_DIR}/www/.htaccess"
+  fi
+
+  # PHP endpoints
   chmod 700 \
     "${MOUNT_DIR}/www/index.php" \
     "${MOUNT_DIR}/www/cloudloop/data.php" \
     "${MOUNT_DIR}/www/cloudloop-api/webhook.php" \
     "${MOUNT_DIR}/www/cloudloop-api/api.php"
+
   echo "Deployment complete."
 else
   echo "Dry run complete."
